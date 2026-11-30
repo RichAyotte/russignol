@@ -254,13 +254,17 @@ pub enum ImageCommands {
         #[arg(long, num_args = 0..=1, default_missing_value = "auto")]
         migrate_keys: Option<PathBuf>,
 
-        /// Source key alias to import as the consensus key (migration only;
-        /// default: first key)
+        /// Source key to import as the consensus key, by its alias on the source
+        /// card or its tz4 address (migration only; default: the key
+        /// --companion-key leaves, else the key matching the baker's on-chain
+        /// consensus key, else the first key)
         #[arg(long)]
         consensus_key: Option<String>,
 
-        /// Source key alias to import as the companion key (migration only;
-        /// default: second key)
+        /// Source key to import as the companion key, by its alias on the source
+        /// card or its tz4 address (migration only; default: the key
+        /// --consensus-key leaves, else the key the on-chain consensus key
+        /// leaves, else the second key)
         #[arg(long)]
         companion_key: Option<String>,
 

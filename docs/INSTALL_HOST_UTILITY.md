@@ -80,23 +80,61 @@ The utility will:
 
 ### Reusing Keys from an Existing Card
 
-Two options carry keys onto the new card during flashing (both also work when flashing a local image, e.g. `russignol image flash <path> --restore-keys`):
+Two options carry keys onto the new card during flashing (both also work when flashing a local image, e.g. `russignol image flash <path> --restore-keys`). Both run on Linux only, and both need:
 
-Preserve the keys and watermarks from an existing Russignol card:
+- A reachable Tezos node, from your configuration or `--endpoint`. The new card's chain info and watermark settings come from the node, not from the old card.
+- The partitioning and F2FS tools:
+
+  ```bash
+  sudo apt install f2fs-tools util-linux
+  ```
+
+Both accept an optional source device (e.g. `--restore-keys /dev/sdd`) and auto-detect it when omitted. With two card readers, the utility reads the source card and writes the target card in one pass. With one reader, it reads the source card first, then asks you to remove it and insert the target card, and refuses to continue while the source card is still in the reader. The source card is only read, never written.
+
+A source card not flashed by the host utility (for example one written with `dd`) has no flash manifest; the restore reports it as such, still carries its keys over, and uses the partition-table UUID for the same-card swap guard. After writing, the new card's key and watermark partitions are re-read and verified before success is reported.
+
+#### Restoring a Russignol Card
+
+Carry the keys over from an existing Russignol card:
 
 ```bash
 russignol image flash --restore-keys
 ```
 
-Migrate keys from a Nomadic Labs `tezos-rpi-bls-signer` card:
+The new card keeps the old card's PIN.
+
+#### Migrating from a Nomadic Labs Signer
+
+Migrate the two BLS keys from a Nomadic Labs [`tezos-rpi-bls-signer`](https://gitlab.com/nomadic-labs/tezos-rpi-bls-signer) card:
 
 ```bash
 russignol image flash --migrate-keys
 ```
 
-Both accept an optional source device (e.g. `--restore-keys /dev/sdd`) and auto-detect it when omitted. Migration accepts `--consensus-key` and `--companion-key` to choose which source key aliases become the consensus and companion keys.
+The keys are carried over unchanged, so your tz4 addresses stay the same and nothing needs re-registering on chain. Migration also needs:
 
-A source card not flashed by the host utility (for example one written with `dd`) has no flash manifest; the restore reports it as such, still carries its keys over, and uses the partition-table UUID for the same-card swap guard. After writing, the new card's key and watermark partitions are re-read and verified before success is reported.
+- The eCryptfs tools, since the old card keeps its keys in an eCryptfs-encrypted directory:
+
+  ```bash
+  sudo apt install ecryptfs-utils
+  ```
+
+- `sudo`, asked for once at the start, to mount and decrypt the old card's key directory.
+
+The utility asks for two PINs:
+
+1. **Source card PIN**: the PIN of the old card. A wrong PIN is detected when the decrypted keys are read, and the utility asks again.
+2. **New russignol PIN**: 5-10 digits, entered twice. The keys are re-encrypted under it, and it is the PIN you enter on the Russignol touchscreen from then on.
+
+Russignol holds one consensus key and one companion key. The utility decides which old key fills each role, in this order:
+
+1. **Flags**: `--consensus-key` and `--companion-key`, each naming an old key by its alias on the old card or by its tz4 address. Give one and the other role takes the remaining key.
+2. **On-chain lookup**: with neither flag, the utility asks you to pick your baker from your `octez-client` wallet, then reads that baker's active consensus key from the node. The old key matching it becomes the consensus key.
+3. **Card order**: if you skip the lookup, or it fails, the first key on the old card becomes the consensus key and the second the companion key. This needs exactly two keys on the old card.
+
+Get the roles right here: if they end up the opposite way to your on-chain registration, `russignol setup` (Step 6) submits operations setting each key for the role the card gives it, which swaps your registered consensus and companion keys.
+
+> **Warning:** Power off the old signer before your baker starts signing with Russignol, and never run both. The two devices hold the same keys but keep separate watermarks, so running both risks double signing.
 
 ## Step 5: Boot and Initialize Device
 
@@ -107,6 +145,8 @@ A source card not flashed by the host utility (for example one written with `dd`
    - **Create PIN**: Enter a 5-10 digit PIN (entered on the touchscreen)
    - **Generate Keys**: The device generates two BLS12-381 signing keys (consensus and companion)
    - **Confirm**: The device displays your new tz4 addresses
+
+A card flashed with `--restore-keys` or `--migrate-keys` already holds its keys, so it skips this wizard. Unlock it with your PIN instead: the old card's PIN after a restore, or the new russignol PIN you chose during a migration.
 
 > **Note:** The PIN is entered directly on the e-ink touchscreen and never crosses the USB connection.
 
@@ -126,6 +166,8 @@ The utility automatically:
 5. **Verifies signer connectivity** — confirms the signer responds and reports both keys
 6. **Imports keys** — adds signer keys as remote signers
 7. **Assigns keys on-chain** — sets consensus and companion keys
+
+Run it after a restore or migration too: it points `octez-client` at the keys on the Russignol device. A key already active or pending on chain for its role is left as it is, so a migration whose roles match your registration submits no key operations.
 
 If no Tezos node is reachable at the configured RPC endpoint, the utility interactively offers public RPC endpoints (Mainnet and long-running test networks) to select from.
 
