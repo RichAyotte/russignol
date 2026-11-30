@@ -21,7 +21,7 @@ pub use russignol_xmss::{
 type HmacSha256 = Hmac<Sha256>;
 
 // Base58Check prefixes from Octez's leanVM `tz6`, on tezos/tezos branch
-// `marina@leanvm-b` (ccd116cb). A prefix is chosen for one payload width, so
+// `marina@leanvm-b` (50651e34). A prefix is chosen for one payload width, so
 // these hold only for the 32-byte public keys and 1212-byte signatures that
 // branch's leanVM produces.
 //

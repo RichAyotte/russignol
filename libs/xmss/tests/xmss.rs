@@ -188,7 +188,7 @@ fn the_watermark_is_a_plain_prefix() {
     );
 }
 
-/// The public key and signature Octez's `marina@leanvm-b` branch (ccd116cb)
+/// The public key and signature Octez's `marina@leanvm-b` branch (50651e34)
 /// produces for this key, from its vendored `vendors/leanVM/crates/xmss`:
 /// `key_gen_from_seed([7; 32], 100, 115)`, then `sign` at epoch 105 over
 /// `hash_message(Some(b"\x11"), b"tz6 test vector")`, both as `as_ssz_bytes`.
