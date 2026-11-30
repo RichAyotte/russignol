@@ -316,7 +316,7 @@ mod tests {
         let consensus = KeyRole::Consensus.baker_alias();
         let known = format!("{consensus}: tz4abc (tcp sk known)\nother: tz1xyz\n");
         assert_eq!(present_aliases(&known, &baker_aliases()), vec![consensus]);
-        assert!(present_aliases("", &[consensus]).is_empty());
+        assert_eq!(present_aliases("", &[consensus]), [] as [&str; 0]);
     }
 
     #[test]

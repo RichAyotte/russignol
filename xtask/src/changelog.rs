@@ -766,14 +766,12 @@ fn generate_with_claude(
     previous_tag: Option<&str>,
     full_messages: &str,
 ) -> Result<String> {
-    let compare_link = previous_tag
-        .map(|prev| {
-            format!(
-                "\n**Full Changelog**: \
+    let compare_link = previous_tag.map_or_default(|prev| {
+        format!(
+            "\n**Full Changelog**: \
                  https://github.com/RichAyotte/russignol/compare/{prev}...v{version}\n"
-            )
-        })
-        .unwrap_or_default();
+        )
+    });
 
     let prompt = format!(
         "Russignol is a Tezos signer running 24/7 on a Pi Zero 2W. Users are bakers; \

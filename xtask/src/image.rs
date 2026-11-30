@@ -862,7 +862,10 @@ mod tests {
     #[test]
     fn shared_mount_opts_request_no_compression() {
         // The shipped constant must not demand a compression backend.
-        assert!(required_compression_symbols(russignol_storage::F2FS_MOUNT_OPTS).is_empty());
+        assert_eq!(
+            required_compression_symbols(russignol_storage::F2FS_MOUNT_OPTS),
+            [] as [&str; 0]
+        );
         let violations = compression_backend_violations(russignol_storage::F2FS_MOUNT_OPTS, "");
         assert!(
             violations.is_empty(),
@@ -884,7 +887,10 @@ mod tests {
             required_compression_symbols("rw,compress_algorithm=lz4"),
             vec!["CONFIG_F2FS_FS_COMPRESSION", "CONFIG_F2FS_FS_LZ4"]
         );
-        assert!(required_compression_symbols("rw,inline_data").is_empty());
+        assert_eq!(
+            required_compression_symbols("rw,inline_data"),
+            [] as [&str; 0]
+        );
     }
 
     #[test]

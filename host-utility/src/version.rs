@@ -490,7 +490,7 @@ def456  file2
             .get("russignol-amd64")
             .cloned()
             .unwrap_or_default();
-        assert!(missing.is_empty());
+        assert_eq!(missing, "");
 
         // Verify empty string is filtered out (the pattern used in download code)
         let as_option: Option<String> = Some(missing);
@@ -540,7 +540,10 @@ def456  file2
         // An unparseable prerelease tag is filtered out before parsing, so it is
         // only surfaced when prereleases are actually being considered.
         let releases = [make_release("weird-beta", true)];
-        assert!(unparsed_candidate_tags(&releases, false, RequiredAsset::Binaries).is_empty());
+        assert_eq!(
+            unparsed_candidate_tags(&releases, false, RequiredAsset::Binaries),
+            [] as [&str; 0]
+        );
         assert_eq!(
             unparsed_candidate_tags(&releases, true, RequiredAsset::Binaries),
             vec!["weird-beta"]

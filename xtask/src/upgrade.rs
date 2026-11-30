@@ -1429,7 +1429,7 @@ tempfile = "3.27.0"
 
         let diff = lock_diff(old, new);
 
-        assert!(diff.changed.is_empty());
+        assert_eq!(diff.changed, [] as [PackageChange; 0]);
         assert_eq!(
             diff.removed,
             vec![PackageRef {

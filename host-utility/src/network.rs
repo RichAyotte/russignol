@@ -151,8 +151,7 @@ pub fn human_name_for_chain(chain_name: &str, networks: &[PublicNetwork]) -> Opt
 pub fn fetch_public_networks() -> Vec<PublicNetwork> {
     let agent = crate::utils::create_http_agent(3);
     let networks = crate::utils::http_get_json(&agent, "https://teztnets.com/teztnets.json")
-        .map(|json| parse_teztnets(&json))
-        .unwrap_or_default();
+        .map_or_default(|json| parse_teztnets(&json));
     if networks
         .iter()
         .any(|n| n.category == NetworkCategory::Mainnet)

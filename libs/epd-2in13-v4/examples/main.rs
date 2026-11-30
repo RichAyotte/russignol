@@ -4,7 +4,7 @@ use embedded_graphics::primitives::Circle;
 use embedded_graphics::{
     mono_font::{MonoTextStyleBuilder, ascii::FONT_10X20},
     pixelcolor::BinaryColor,
-    prelude::{Size, *},
+    prelude::{Dimensions, DrawTarget, Drawable, Point, Primitive, Size},
     primitives::{PrimitiveStyle, Rectangle},
     text::{Alignment, Baseline, Text, TextStyleBuilder},
 };

@@ -1004,7 +1004,7 @@ mod tests {
             asked(&baker(Registration::Active, 0)),
             ["Configure staking parameters"]
         );
-        assert!(asked(&baker(Registration::Active, 1)).is_empty());
+        assert_eq!(asked(&baker(Registration::Active, 1)), [] as [String; 0]);
     }
 
     #[test]

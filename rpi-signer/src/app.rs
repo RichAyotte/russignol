@@ -840,11 +840,9 @@ impl App {
             // The card is opened by the PIN before anything is staged: a
             // request written first is one the next unlock carries out, and
             // that unlock is the operator's rather than whoever left it there.
-            AppEvent::PinEntered(pin) => self
-                .pending_provision
-                .take()
-                .map(|request| vec![pin_verify_bar(), Effect::SpawnStageRequest { pin, request }])
-                .unwrap_or_default(),
+            AppEvent::PinEntered(pin) => self.pending_provision.take().map_or_default(|request| {
+                vec![pin_verify_bar(), Effect::SpawnStageRequest { pin, request }]
+            }),
             AppEvent::ProvisionRequested => {
                 log::info!("Provisioning request staged; rebooting to carry it out");
                 let mut effects = Vec::new();
@@ -1732,7 +1730,7 @@ mod tests {
     fn events_for_wrong_state_are_ignored() {
         let mut app = first_boot_app();
         let (_action, effects) = app.handle_event(AppEvent::WatermarkUpdateSuccess);
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     #[test]
@@ -1907,7 +1905,7 @@ mod tests {
             current_level: 100,
             requested_level: 200,
         });
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     #[test]
@@ -1915,7 +1913,7 @@ mod tests {
         let mut app = active_app();
         app.current_page_modal = true;
         let (_action, effects) = app.handle_event(AppEvent::ShowStatus);
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     #[test]
@@ -1924,7 +1922,7 @@ mod tests {
         app.current_page_modal = true;
         let (action, effects) = app.handle_event(AppEvent::ActivateScreensaver);
         assert_eq!(action, LoopAction::Continue);
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     // === Invalidate repaint gate ===
@@ -2146,7 +2144,7 @@ mod tests {
             chain_id: test_chain_id(),
             requested_level: 600,
         });
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     #[test]
@@ -2169,7 +2167,7 @@ mod tests {
         let mut app = active_screensaver_app();
         let (action, effects) = app.handle_event(AppEvent::ActivateScreensaver);
         assert_eq!(action, LoopAction::Continue);
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     #[test]
@@ -2982,7 +2980,7 @@ mod tests {
         let mut app = active_app();
         app.current_page_modal = true;
         let (_action, effects) = app.handle_event(AppEvent::ShowKeys);
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     #[test]
@@ -3055,7 +3053,7 @@ mod tests {
         let (_action, effects) = app.handle_event(AppEvent::ShowImage {
             back: BackTarget::About,
         });
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     #[test]
@@ -3063,7 +3061,7 @@ mod tests {
         let mut app = active_app();
         app.current_page_modal = true;
         let (_action, effects) = app.handle_event(AppEvent::ShowAbout);
-        assert!(effects.is_empty());
+        assert_eq!(effects, [] as [Effect; 0]);
     }
 
     #[test]

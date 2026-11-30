@@ -2806,7 +2806,7 @@ mod tests {
     #[test]
     fn card_role_messages_are_distinct_per_role() {
         for role in [CardRole::Target, CardRole::Source, CardRole::Any] {
-            assert!(!role.waiting().is_empty());
+            assert_ne!(role.waiting(), "");
             assert!(role.select().ends_with(':'));
         }
         assert_ne!(CardRole::Target.select(), CardRole::Source.select());

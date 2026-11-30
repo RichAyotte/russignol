@@ -940,13 +940,12 @@ fn check_sd_card_readiness(auto_confirm: bool) -> Result<bool> {
                     }
                 }
             }
-        } else {
-            println!();
-            info("To flash manually, run:");
-            info(&format!("  {} image flash", "russignol".cyan()));
-            println!();
-            anyhow::bail!("Please prepare a new SD card before continuing");
         }
+        println!();
+        info("To flash manually, run:");
+        info(&format!("  {} image flash", "russignol".cyan()));
+        println!();
+        anyhow::bail!("Please prepare a new SD card before continuing");
     }
 
     success("New SD card with fresh keys is ready");

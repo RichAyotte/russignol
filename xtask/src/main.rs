@@ -1778,7 +1778,10 @@ mod tests {
 
     #[test]
     fn host_zig_config_overrides_only_neutralize_aarch64_cflags() {
-        assert!(host_zig_config_overrides("x86_64-unknown-linux-gnu").is_empty());
+        assert_eq!(
+            host_zig_config_overrides("x86_64-unknown-linux-gnu"),
+            [] as [&str; 0]
+        );
         let aarch64 = host_zig_config_overrides("aarch64-unknown-linux-gnu");
         assert!(
             aarch64

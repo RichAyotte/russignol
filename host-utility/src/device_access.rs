@@ -144,9 +144,8 @@ pub fn gather_access_facts(device: &Path) -> anyhow::Result<AccessFacts> {
         .ok()
         .flatten()
         .map(|g| g.name);
-    let mut process_gids: Vec<u32> = getgroups()
-        .map(|gids| gids.iter().map(|g| g.as_raw()).collect())
-        .unwrap_or_default();
+    let mut process_gids: Vec<u32> =
+        getgroups().map_or_default(|gids| gids.iter().map(|g| g.as_raw()).collect());
     process_gids.push(getegid().as_raw());
     let user = User::from_uid(geteuid()).ok().flatten();
     let (user_name, primary_gid) = match user {

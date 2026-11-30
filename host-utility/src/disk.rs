@@ -2436,7 +2436,7 @@ mod tests {
         let issues = classify(&state, Some(&node()));
         assert!(find(&issues, IssueKind::BootNotInspected).is_some());
         assert!(find(&issues, IssueKind::FatStageAvailable).is_none());
-        assert!(plan_repairs(&issues).is_empty());
+        assert_eq!(plan_repairs(&issues), [] as [RepairAction; 0]);
     }
 
     #[test]

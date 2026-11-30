@@ -1302,9 +1302,9 @@ mod tests {
 
         backup.zeroize();
 
-        assert!(backup.pin_blobs.is_empty());
-        assert!(backup.public_keys.is_empty());
-        assert!(backup.public_key_hashs.is_empty());
+        assert_eq!(backup.pin_blobs, [] as [(String, Vec<u8>); 0]);
+        assert_eq!(backup.public_keys, [] as [u8; 0]);
+        assert_eq!(backup.public_key_hashs, [] as [u8; 0]);
         assert_eq!(backup.source_card_id, None);
         assert_eq!(backup.source_chain_id, None);
         assert_eq!(backup.source_chain_name, None);

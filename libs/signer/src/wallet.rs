@@ -227,8 +227,7 @@ impl KeyManager {
             let public_key = pubkey_entries
                 .iter()
                 .find(|e| e.name == alias)
-                .map(|e| e.value.key.clone())
-                .unwrap_or_default();
+                .map_or_default(|e| e.value.key.clone());
 
             let secret_key = secret_entries
                 .iter()
