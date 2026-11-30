@@ -91,7 +91,7 @@ Two options carry keys onto the new card during flashing (both also work when fl
 
 Both accept an optional source device (e.g. `--restore-keys /dev/sdd`) and auto-detect it when omitted. With two card readers, the utility reads the source card and writes the target card in one pass. With one reader, it reads the source card first, then asks you to remove it and insert the target card, and refuses to continue while the source card is still in the reader. The source card is only read, never written.
 
-A source card not flashed by the host utility (for example one written with `dd`) has no flash manifest; the restore reports it as such, still carries its keys over, and uses the partition-table UUID for the same-card swap guard. After writing, the new card's key and watermark partitions are re-read and verified before success is reported.
+A source card not flashed by the host utility (for example one written with `dd`) has no flash manifest; the restore reports it as such, still carries its keys over, and uses the partition-table UUID for the same-card swap guard. After writing, the new card's keys partition and its staged watermark settings are re-read and verified before success is reported.
 
 #### Restoring a Russignol Card
 

@@ -31,7 +31,7 @@ Ledger Nano can't perform BLS signatures fast enough for 6-second blocks, and so
 - **Activity LED** — Visual indication of baker connection
 - **CPU frequency scaling** — Idles at 600 MHz, boosts to 1000 MHz during signing and PIN entry
 - **Flash-optimized storage** — F2FS with hardware-adaptive alignment, over-provisioning for wear leveling
-- **Key restore across reflashes** — `russignol image flash --restore-keys` carries keys and watermarks over from an existing card
+- **Key restore across reflashes** — `russignol image flash --restore-keys` carries keys over from an existing card, with watermarks set from the node's current block level
 - **Key migration** — `russignol image flash --migrate-keys` imports keys from a Nomadic Labs [tezos-rpi-bls-signer](https://gitlab.com/nomadic-labs/tezos-rpi-bls-signer) card
 - **Network mismatch detection** — Warns during key restore if the key's network doesn't match the connected node
 

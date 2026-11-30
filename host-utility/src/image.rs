@@ -244,7 +244,8 @@ pub enum ImageCommands {
         #[arg(long, short = 'y')]
         yes: bool,
 
-        /// Restore keys and watermarks from an existing SD card (Linux only).
+        /// Restore keys from an existing SD card, with watermarks set from the
+        /// node's current block level (Linux only).
         /// Optionally specify the source device, or omit to auto-detect.
         #[arg(long, num_args = 0..=1, default_missing_value = "auto")]
         restore_keys: Option<PathBuf>,

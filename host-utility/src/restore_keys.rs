@@ -1,4 +1,4 @@
-//! Restore keys and watermarks from an existing SD card to a new one
+//! Restore keys from an existing SD card to a new one
 //!
 //! Security constraint: Key data is held in memory only, never written to disk
 //! on the host. The `SourceBackup` struct derives `ZeroizeOnDrop` for defense-in-depth
